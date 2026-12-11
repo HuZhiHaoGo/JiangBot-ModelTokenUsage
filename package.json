@@ -1,0 +1,27 @@
+{
+  "name": "jiangbot-model-token-usage",
+  "version": "1.0.0",
+  "description": "按 Windows 工号统计 JiangBot 模型用量并自动补报至内网 SQL Server",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": ["dist/*.js", "dist/*.cjs", "cordis.patch.yml", "dist/THIRD-PARTY.txt"],
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
+  "scripts": {
+    "build": "tsc && node scripts/build-driver.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "pack:intranet": "npm run build && node scripts/pack.mjs"
+  },
+  "devDependencies": {
+    "@types/mssql": "^9.1.8",
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.27.0",
+    "mssql": "12.8.4",
+    "typescript": "5.9.3"
+  }
+}
